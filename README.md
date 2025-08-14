@@ -1,45 +1,64 @@
-# AI Story Generator
+# AI Storyteller Mod for Minetest
 
-This is a simple web application that uses an AI to generate stories based on a user's prompt. This is an MVP (Minimum Viable Product) for a larger social storytelling platform.
+This project is a proof-of-concept for an AI-powered social storytelling platform, implemented as a mod for the Minetest voxel game engine.
 
-## Features
+It consists of two main components:
+1.  **A Minetest Mod (`ai_storyteller`):** A mod that adds an in-game chat command (`/ai`) to allow players to send prompts to an AI.
+2.  **A Python Backend:** A simple Flask server that acts as a mock AI, receiving prompts from the Minetest mod and returning story snippets.
 
--   Enter a text prompt.
--   Generate a story including a plot, characters, and lore.
--   Simple, clean user interface.
+## Setup Instructions
 
-## Setup and Installation
+You need to set up both the backend server and the Minetest mod for the system to work.
 
-1.  **Clone the repository**
+### 1. Backend Setup
+
+The backend server is responsible for "generating" the AI responses.
+
+1.  **Navigate to the backend directory:**
     ```bash
-    git clone <repository-url>
-    cd <repository-directory>
+    cd backend
     ```
 
-2.  **Create a virtual environment**
-    It's recommended to use a virtual environment to manage dependencies.
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-    ```
-
-3.  **Install dependencies**
-    Install the required Python packages using pip.
+2.  **Install the required Python packages:**
     ```bash
     pip install -r requirements.txt
     ```
 
-## How to Run
-
-1.  **Start the Flask server**
+3.  **Run the server:**
     ```bash
-    python app/main.py
+    python main.py
+    ```
+    The server will start and listen on `http://127.0.0.1:5001`. You must keep this server running while you are playing the game.
+
+### 2. Minetest Mod Setup
+
+1.  **Copy the Mod:**
+    Copy the `mods/ai_storyteller` directory into the `mods` folder of your personal Minetest installation.
+
+2.  **Enable HTTP Access (CRITICAL STEP):**
+    For the mod to be able to send requests to the backend, you **must** give it permission in your Minetest configuration file.
+    *   Find your `minetest.conf` file (it's usually in the root of your Minetest folder or in `~/.minetest/`).
+    *   Add the following line to the file. If `secure.http_mods` already exists, add `ai_storyteller` to the list.
+    ```
+    secure.http_mods = ai_storyteller
     ```
 
-2.  **Open the application in your browser**
-    Navigate to `http://127.0.0.1:5000` in your web browser.
+3.  **Enable the Mod in Your World:**
+    *   Start Minetest.
+    *   Select the world you want to play in and click "Configure".
+    *   Find `ai_storyteller` in your mod list and enable it.
 
-3.  **Generate a story**
-    -   Type a prompt into the text area.
-    -   Click the "Generate Story" button.
-    -   The generated story will appear below the button.
+## How to Use
+
+1.  Make sure the Python backend server is running.
+2.  Launch Minetest and load into a world where the `ai_storyteller` mod is enabled.
+3.  Open the chat window (usually by pressing 'T').
+4.  Type a command with a prompt. For example:
+    ```
+    /ai a mysterious forest appears
+    ```
+    or
+    ```
+    /ai you find a dark cave
+    ```
+5.  Press Enter. The mod will send your prompt to the AI, and the response will appear in the chat.
